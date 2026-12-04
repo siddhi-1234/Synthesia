@@ -49,6 +49,7 @@ const signup = async (req, res) => {
         name: user.name,
         email: user.email,
         avatar: user.avatar,
+        favourites: user.favourites || [],
       },
       token,
     });
@@ -83,6 +84,8 @@ const login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        avatar: user.avatar,
+        favourites: user.favourites || [],
       },
       token,
     });
@@ -219,6 +222,7 @@ const editProfile = async (req, res) => {
         name: user.name,
         email: user.email,
         avatar: user.avatar,
+        favourites: user.favourites || [],
       },
       message: "Profile updated successfully",
     });

@@ -2,6 +2,7 @@ import React from "react";
 import { GiPauseButton } from "react-icons/gi";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { ImSpinner2 } from "react-icons/im";
 import {
   TbPlayerTrackNextFilled,
   TbPlayerTrackPrevFilled,
@@ -113,7 +114,7 @@ const ControlArea = ({ playerState, playerControls }) => {
           className="control-progress"
           onChange={(e) => handleSeek(Number(e.target.value))}
           style={{
-            background: `linear-gradient(to right, #a855f7 $ {duration?(currentTime/duration)*100:0}%,#333 ${duration ? (currentTime / duration) * 100 : 0}%)`,
+            background: `linear-gradient(to right, #a855f7 ${duration ? (currentTime / duration) * 100 : 0}%,#333 ${duration ? (currentTime / duration) * 100 : 0}%)`,
           }}
         />
         <div className="control-times">

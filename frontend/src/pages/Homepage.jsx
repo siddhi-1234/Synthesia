@@ -157,9 +157,7 @@ const Homepage = () => {
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
         onEnded={handleEnded}
-      >
-        {currentSong && <source src={currentSong.audio} type="audio/mpeg" />}
-      </audio>
+      />
       <div className="homepage-main-wrapper">
         {/* Sidebar */}
         <div className="homepage-sidebar">

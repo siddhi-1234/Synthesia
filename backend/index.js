@@ -5,7 +5,7 @@ import connectDB from "./config/connectDB.js";
 import router from "./routes/authRoutes.js";
 import songRouter from "./routes/songRoutes.js";
 
-dotenv.config(".env");
+dotenv.config();
 const PORT = 8080;
 const app = express();
 
@@ -13,7 +13,14 @@ app.use(express.json());
 
 connectDB();
 
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:3000",
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 app.use("/api/songs", songRouter);
 app.use("/api/auth", router);

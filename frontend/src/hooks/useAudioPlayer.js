@@ -69,10 +69,9 @@ const useAudioPlayer = (songs) => {
     const audio = audioRef.current;
     if (!audio || !audioState.currentSong) return;
 
-    // Assuming song object has a 'url' or 'src' property
-    // If your song object uses a different key, update it here (e.g., audioState.currentSong.file)
-    if (audioState.currentSong.url) {
-      audio.src = audioState.currentSong.url;
+    const songUrl = audioState.currentSong.audio || audioState.currentSong.url;
+    if (songUrl) {
+      audio.src = songUrl;
     }
 
     audio.load();

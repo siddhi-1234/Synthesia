@@ -1,5 +1,5 @@
 import React from "react";
-import { IoVolumeHighOutline } from "react-icons/io5";
+import { IoVolumeHighOutline, IoVolumeMuteOutline } from "react-icons/io5";
 import { TbArrowsShuffle } from "react-icons/tb";
 import { RiLoopRightLine } from "react-icons/ri";
 
@@ -91,7 +91,6 @@ const Features = ({ playerState, playerFeatures }) => {
               className="features-speed-select"
               value={playbackSpeed}
               onChange={handleSpeedChange}
-              readOnly
             >
               <option className="features-speed-select" value={0.75}>
                 0.75x
@@ -124,7 +123,6 @@ const Features = ({ playerState, playerFeatures }) => {
             style={{
               background: `linear-gradient(to right, #a855f7 ${volume * 100}%,#333 ${volume * 100}%)`,
             }}
-            readOnly
           />
         </div>
       </div>

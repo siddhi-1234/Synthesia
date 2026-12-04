@@ -28,7 +28,7 @@ const userSchema = new mongoose.Schema({
     {
       id: { type: String, required: true },
       name: String,
-      artist_Name: String,
+      artist_name: String,
       image: String,
       duration: String,
       audio: String,

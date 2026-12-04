@@ -67,7 +67,7 @@ const Signup = () => {
       console.log("Signup Successfull");
     } catch (error) {
       const serverMessage =
-        error?.data?.message || error?.response?.data?.error;
+        error?.response?.data?.message || error?.response?.data?.error;
       dispatch(setError(serverMessage || "Signup failed"));
     }
   };

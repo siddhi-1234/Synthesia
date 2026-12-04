@@ -48,7 +48,7 @@ const toggleFavourite = async (req, res) => {
     const exists = user.favourites.find((fav) => fav.id === song.id);
 
     if (exists) {
-      user.favourites = user.favourites.filter((fav) => fav.id === song.id);
+      user.favourites = user.favourites.filter((fav) => fav.id !== song.id);
     } else {
       user.favourites.push(song);
     }
@@ -61,4 +61,28 @@ const toggleFavourite = async (req, res) => {
   }
 };
 
-export { getSong, getPlaylistByTag, toggleFavourite };
+const searchSongs = async (req, res) => {
+  try {
+    const query = (req.query.q || "").toString().trim();
+    if (!query) {
+      return res.status(400).json({ message: "Search query is required" });
+    }
+    const limit = parseInt(req.query.limit ?? "15", 10) || 15;
+    const clientId = "193b073a";
+    const params = {
+      client_id: clientId,
+      format: "jsonpretty",
+      namesearch: query,
+      limit,
+    };
+    const response = await axios.get("https://api.jamendo.com/v3.0/tracks/", {
+      params,
+    });
+    return res.status(200).json(response.data);
+  } catch (error) {
+    console.error("Search Songs Error:", error);
+    return res.status(500).json({ message: "Failed to search songs" });
+  }
+};
+
+export { getSong, getPlaylistByTag, toggleFavourite, searchSongs };

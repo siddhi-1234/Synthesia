@@ -14,13 +14,16 @@ import "../../css/auth/EditProfile.css";
 import { CiUser } from "react-icons/ci";
 import Input from "../common/Input";
 
+// Provide a form for updating profile details, avatar, and password.
 const EditProfile = ({ onClose }) => {
   const dispatch = useDispatch();
+  // Read the current user, token, loading state, and errors from Redux.
   const { user, token, isLoading, error } = useSelector((state) => state.auth);
+  // Track editable profile fields.
   const [name, setName] = useState(user?.name || "");
   const [email, setEmail] = useState(user?.email || "");
 
-  //update password
+  // Track password-change fields and whether they are displayed.
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [showPasswordsFields, setShowPasswordFields] = useState(false);
@@ -28,6 +31,7 @@ const EditProfile = ({ onClose }) => {
   const [previewImage, setPreviewImage] = useState(user?.avatar || "");
   const [base64Image, setBase64Image] = useState("");
 
+  // Synchronize local form values when the Redux user changes.
   useEffect(() => {
     if (user) {
       setName(user.name || "");
@@ -36,6 +40,7 @@ const EditProfile = ({ onClose }) => {
     }
   }, [user]);
 
+  // Convert a selected image to base64 and update the avatar preview.
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -47,12 +52,13 @@ const EditProfile = ({ onClose }) => {
     };
   };
 
-  //submit handler
+  // Build the changed fields and submit the profile update.
   const handleSubmit = async (e) => {
     e.preventDefault();
     dispatch(clearError());
 
     const payload = {};
+    // Include only fields that were changed or newly supplied.
     if (name && name != user.name) payload.name = name;
     if (email && email != user.email) payload.email = email;
     if (base64Image) payload.avatar = base64Image;
@@ -70,6 +76,7 @@ const EditProfile = ({ onClose }) => {
       return;
     }
     dispatch(setLoading(true));
+    // Use the Redux token, with local storage as a fallback.
     const storedToken = token || localStorage.getItem("token");
     try {
       const response = await axios.patch(
@@ -109,6 +116,7 @@ const EditProfile = ({ onClose }) => {
       <p>Update your account details!</p>
 
       <form className="editprofile-form" onSubmit={handleSubmit}>
+        {/* Show profile and avatar fields outside password-change mode. */}
         {!showPasswordsFields && (
           <>
             <div className="profile-image-container">
@@ -152,6 +160,7 @@ const EditProfile = ({ onClose }) => {
           </>
         )}
 
+        {/* Show password fields when password change is enabled. */}
         {showPasswordsFields && (
           <>
             <Input

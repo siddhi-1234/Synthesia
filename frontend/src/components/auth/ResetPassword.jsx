@@ -4,7 +4,9 @@ import axios from "axios";
 import "../../css/auth/ResetPassword.css";
 import { useParams, useNavigate } from "react-router-dom";
 
+// Allow a user to set a new password using a reset-token URL.
 const ResetPassword = () => {
+  // Read the reset token from the route and prepare navigation after success.
   const { token } = useParams();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
@@ -12,6 +14,7 @@ const ResetPassword = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Validate and submit the new password with the reset token.
   const handleReset = async () => {
     if (!password || password.length < 6) {
       setStatus("error");
@@ -19,6 +22,7 @@ const ResetPassword = () => {
       return;
     }
     try {
+      // Display progress while sending the reset request.
       setLoading(true);
       setStatus("info");
       setMessage("Resetting password...");
@@ -30,6 +34,7 @@ const ResetPassword = () => {
       setMessage(
         "Password has been reset successfully. You can now log in with your new password.",
       );
+      // Return the user to the home page after showing the success message.
       setTimeout(() => navigate("/"), 2000);
     } catch (error) {
       setStatus("error");
@@ -41,6 +46,8 @@ const ResetPassword = () => {
       setLoading(false);
     }
   };
+
+  // Render the password field and status feedback.
   return (
     <div className="reset-wrapper">
       <h3 className="reset-title">Reset Password</h3>

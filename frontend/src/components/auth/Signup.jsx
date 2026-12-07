@@ -14,15 +14,17 @@ import "../../css/auth/Signup.css";
 
 const Signup = () => {
   const dispatch = useDispatch();
+  // Read loading and error state from the authentication Redux slice.
   const { isLoading, error } = useSelector((state) => state.auth);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  //avtar states
+  // Track the selected avatar preview and base64 value for submission.
   const [previewImage, setPreviewImage] = useState("");
   const [base64Image, setBase64Image] = useState("");
 
+  // Convert the selected avatar file to base64 and update the preview.
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -36,6 +38,7 @@ const Signup = () => {
     };
   };
 
+  // Validate and submit the account registration details.
   const handleSubmit = async (e) => {
     e.preventDefault();
     dispatch(clearError());
@@ -46,6 +49,7 @@ const Signup = () => {
     }
     dispatch(setLoading(true));
     try {
+      // Send registration details and the optional avatar to the API.
       const res = await axios.post(
         `${import.meta.env.VITE_BASE_URL}/api/auth/signup`,
         {
@@ -53,15 +57,16 @@ const Signup = () => {
           email,
           password,
           avatar: base64Image ? base64Image : undefined,
-        }
+        },
       );
       const data = res.data || {};
       dispatch(
         setUser({
           user: data.user,
           token: data.token,
-        })
+        }),
       );
+      // Persist authentication and close the signup modal.
       localStorage.setItem("token", data.token);
       dispatch(closeAuthModal());
       console.log("Signup Successfull");
@@ -78,6 +83,7 @@ const Signup = () => {
       <p className="signup-subtitle">Join Us today by entering details</p>
       <form className="signup-form" onSubmit={handleSubmit}>
         <div>
+          {/* Show the selected avatar or a default placeholder. */}
           <div className="profile-image-container">
             {previewImage ? (
               <img src={previewImage} alt="avatar" className="profile-image" />
@@ -127,6 +133,7 @@ const Signup = () => {
           />
         </div>
 
+        {/* Switch to the login form for users who already have an account. */}
         <span
           className="forgot-link"
           onClick={() => {

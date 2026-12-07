@@ -13,19 +13,22 @@ import { closeAuthModal, switchAuthMode } from "../../redux/slices/uiSlice";
 import "../../css/auth/Login.css";
 
 const Login = () => {
+  // Track credentials for the login form.
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  //forgot password
+  // Track forgot-password email and request status.
   const [forgotEmail, setForgotEmail] = useState("");
   const [forgotMessage, setForgotMessage] = useState("");
 
+  // Read loading/error state and the selected authentication mode.
   const dispatch = useDispatch();
   const { isLoading, error } = useSelector((state) => state.auth);
 
   const { authMode } = useSelector((state) => state.ui);
   const isForgot = authMode === "forgot";
 
+  // Validate credentials, authenticate the user, and close the modal.
   const handleLogin = async (e) => {
     e.preventDefault();
     dispatch(clearError());
@@ -41,6 +44,7 @@ const Login = () => {
     dispatch(setLoading(true));
 
     try {
+      // Send credentials to the authentication API.
       const res = await axios.post(
         `${import.meta.env.VITE_BASE_URL}/api/auth/login`,
         {
@@ -51,6 +55,7 @@ const Login = () => {
       const data = res.data || {};
       dispatch(setUser({ user: data.user, token: data.token }));
 
+      // Persist the token and close the authentication modal.
       localStorage.setItem("token", data.token);
       dispatch(closeAuthModal());
       console.log("Login successful");
@@ -61,6 +66,7 @@ const Login = () => {
     }
   };
 
+  // Request a password reset link for the entered email address.
   const handleforgotPassword = async () => {
     if (!forgotEmail) {
       setForgotMessage("Please enter your email");
@@ -89,6 +95,7 @@ const Login = () => {
       <p className="login-subtitle">Please enter your details to login</p>
       <form className="login-form" onSubmit={handleLogin}>
         <>
+          {/* Show credential fields only in login mode. */}
           {!isForgot && (
             <>
               <Input
@@ -112,7 +119,7 @@ const Login = () => {
             </>
           )}
 
-          {/*forgot password link*/}
+          {/* Switch between login links and the forgot-password form. */}
           <div className="forgit-wrapper">
             {!isForgot ? (
               <>
@@ -159,6 +166,7 @@ const Login = () => {
           </div>
           {error && <div className="login-error">{error}</div>}
 
+          {/* Hide the login submit button while requesting a reset link. */}
           {!isForgot && (
             <button
               type="submit"

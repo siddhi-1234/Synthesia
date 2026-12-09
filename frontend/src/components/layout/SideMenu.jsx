@@ -8,8 +8,10 @@ import { CiUser } from "react-icons/ci";
 import { AiOutlineHome, AiOutlineSearch, AiOutlineHeart } from "react-icons/ai";
 import { openAuthModal } from "../../redux/slices/uiSlice";
 
+// Provide primary navigation and the signed-in user's profile controls.
 const SideMenu = ({ setView, view, onOpenEditProfile }) => {
   const dispatch = useDispatch();
+  // Read authentication and profile data from Redux.
   const { user, isAuthenticated } = useSelector((state) => state.auth);
 
   const displayUser = {
@@ -17,6 +19,7 @@ const SideMenu = ({ setView, view, onOpenEditProfile }) => {
     avatar: user?.avatar || "",
   };
 
+  // Require authentication before allowing access to search.
   const handleSearchClick = () => {
     if (!isAuthenticated) {
       dispatch(openAuthModal("login"));
@@ -25,6 +28,7 @@ const SideMenu = ({ setView, view, onOpenEditProfile }) => {
     setView("search");
   };
 
+  // Require authentication before showing favourite songs.
   const handleFavouriteClick = () => {
     if (!isAuthenticated) {
       dispatch(openAuthModal("login"));
@@ -33,6 +37,7 @@ const SideMenu = ({ setView, view, onOpenEditProfile }) => {
     setView("favourite");
   };
 
+  // Highlight the navigation button that matches the active view.
   const getNavBtnClass = (item) =>
     `sidemenu-nav-btn ${view === item ? "active" : ""}`;
   return (
@@ -77,6 +82,7 @@ const SideMenu = ({ setView, view, onOpenEditProfile }) => {
         </nav>
 
         <div className="flex-1"></div>
+        {/* Show the current profile name and edit control. */}
         <div className="sidemenu-profile-row">
           <div className="profile-placeholder">
             <CiUser size={30} />

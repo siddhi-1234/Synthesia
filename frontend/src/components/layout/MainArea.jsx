@@ -9,6 +9,7 @@ import SongGrid from "../songs/SongGrid";
 import "../../css/mainArea/MainArea.css";
 import { useSelector } from "react-redux";
 
+// Render the main content area based on the selected application view.
 const MainArea = ({
   view,
   currentIndex,
@@ -18,15 +19,18 @@ const MainArea = ({
   songsToDisplay,
   setSearchSongs,
 }) => {
+  // Read authentication state so favourite songs can be displayed.
   const auth = useSelector((state) => state.auth);
   return (
     <div className="mainarea-root">
+      {/* Always show authentication actions and conditionally show view controls. */}
       <div className="mainarea-top">
         <Auth />
         {view === "home" && <Playlist onSelectTag={onSelectTag} />}
         {view === "search" && <SearchBar setSearchSongs={setSearchSongs} />}
       </div>
 
+      {/* Render home/search results or the user's favourite song grid. */}
       <div className="mainarea-scroll">
         {(view === "home" || view === "search") && (
           <SongList

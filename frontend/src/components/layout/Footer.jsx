@@ -6,6 +6,7 @@ import Features from "../player/Features";
 
 import "../../css/footer/Footer.css";
 
+// Render the persistent player controls and song information in the page footer.
 const Footer = ({ playerState, playerControls, playerFeatures }) => {
   // static player state (dummy)
   /* const playerState = {
@@ -23,8 +24,11 @@ const Footer = ({ playerState, playerControls, playerFeatures }) => {
 
   return (
     <footer className="footer-root footer-glow">
+      {/* Display the current track details. */}
       <SongDetail currentSong={playerState.currentSong} />
+      {/* Provide playback controls and progress information. */}
       <ControlArea playerState={playerState} playerControls={playerControls} />
+      {/* Display extra player controls and feature actions. */}
       <Features playerState={playerState} playerFeatures={playerFeatures} />
     </footer>
   );

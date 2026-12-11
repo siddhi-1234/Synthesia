@@ -17,7 +17,7 @@ router.post("/signup", signup);
 router.post("/login", login);
 // Protected route for retrieving the currently signed-in user.
 router.get("/me", protect, getMe);
-// Public route for starting the password reset process.
+
 router.post("/forgot-password", forgotPassword);
 // Public route for resetting a password using a recovery token.
 router.post("/reset-password/:token", resetPassword);

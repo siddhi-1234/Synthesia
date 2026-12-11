@@ -11,7 +11,6 @@ import protect from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Public route for registering a new account.
 router.post("/signup", signup);
 // Public route for authenticating an existing account.
 router.post("/login", login);

@@ -13,7 +13,7 @@ const router = express.Router();
 
 // Public route for registering a new account.
 router.post("/signup", signup);
-// Public route for authenticating an existing account.
+
 router.post("/login", login);
 // Protected route for retrieving the currently signed-in user.
 router.get("/me", protect, getMe);
